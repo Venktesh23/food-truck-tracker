@@ -1,0 +1,14 @@
+$ docker exec foodtruck-app python -c "import socket; print(socket.gethostbyname('foodtruck-db'))"
+172.18.0.2
+
+$ docker exec foodtruck-app python -c "<psycopg2 query to foodtruck-db via DATABASE_URL>"
+[('Taco Bus', 'open'), ('The Rolling Pin', 'open'), ('Saigon Scooter', 'closed'), ('Sweet Streets', 'open')]
+
+$ docker exec foodtruck-app printenv DATABASE_URL | sed "s/:[^:@]*@/:****@/"
+postgres://foodtruck:****@foodtruck-db:5432/foodtrucks
+
+$ curl http://localhost:5000/health
+{"db":"ok","status":"ok"}
+
+$ curl http://localhost:5000/api/trucks
+[{"cuisine":"Mexican","hours":"Mon-Fri 11am-2pm","id":1,"location":"USF Marshall Student Center","menu_item":"Birria Tacos","name":"Taco Bus","status":"open"},{"cuisine":"American","hours":"Mon-Sat 11am-8pm","id":2,"location":"Fowler Ave & 50th St","menu_item":"Smash Burger","name":"The Rolling Pin","status":"open"},{"cuisine":"Vietnamese","hours":"Tue-Sun 12pm-9pm","id":3,"location":"Tampa Riverwalk","menu_item":"Banh Mi","name":"Saigon Scooter","status":"closed"},{"cuisine":"Desserts","hours":"Daily 1pm-10pm","id":4,"location":"Ybor City","menu_item":"Churro Sundae","name":"Sweet Streets","status":"open"}]

@@ -1,0 +1,12 @@
+$ ./test.sh
+PASS: health endpoint returns ok
+PASS: list trucks contains Taco Bus
+PASS: open-only filter returns only open trucks
+PASS: home page renders
+PASS: add truck (id 5)
+PASS: new truck is retrievable
+PASS: toggle flips the test truck to closed
+PASS: delete removes the test truck
+PASS: deleted truck returns 404
+All 9 checks passed.
+exit code: 0

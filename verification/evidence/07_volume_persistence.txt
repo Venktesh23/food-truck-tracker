@@ -1,0 +1,11 @@
+$ curl -X POST http://localhost:5000/api/trucks/3/toggle   # Saigon Scooter closed -> open
+{"cuisine":"Vietnamese","hours":"Tue-Sun 12pm-9pm","id":3,"location":"Tampa Riverwalk","menu_item":"Banh Mi","name":"Saigon Scooter","status":"open"}
+
+$ docker rm -f foodtruck-db
+foodtruck-db
+$ terraform apply -auto-approve   # recreates foodtruck-db on the same named volume
+docker_container.db: Creating...
+docker_container.db: Creation complete after 6s [id=f9c7a8d01d7f6376053fa1b48da8856aef174c41f9601f82bffbfe767b949846]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+$ curl http://localhost:5000/api/trucks/3   # status must still be "open"
+{"cuisine":"Vietnamese","hours":"Tue-Sun 12pm-9pm","id":3,"location":"Tampa Riverwalk","menu_item":"Banh Mi","name":"Saigon Scooter","status":"open"}
