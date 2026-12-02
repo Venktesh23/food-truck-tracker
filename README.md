@@ -49,9 +49,6 @@ terraform/
   resources.tf        images, network, volume, db + app containers
   outputs.tf          app_url, health_url, api_url, network, volume
 test.sh               automated test of the running app
-verification/
-  VERIFICATION.md     summary of the verified run
-  evidence/           full terminal output of every step
 ```
 
 ## Deploy, test, destroy
@@ -137,15 +134,10 @@ curl -X POST http://localhost:5000/api/trucks \
    bind-mounted read-only to seed the schema.
 6. **Terraform lifecycle** — `init`, `fmt`, `validate`, `plan`,
    `apply`; a second `plan` reports no changes; `destroy` after
-   collecting evidence. See `verification/VERIFICATION.md`.
+   collecting evidence.
 7. **Industry functionality** — live open/closed tracking and
    filtering for food trucks, beyond the lecture examples, proven
    by `test.sh`.
 
 Rubric: Terraform/lifecycle 30%, networking 25%, named volume 15%,
 Git/GitHub + README 10%, functionality + verification 20%.
-
-## Verification evidence
-
-See `verification/` for terminal output of the deploy, connectivity
-tests, the second `terraform plan` (no changes) and `terraform destroy`.
