@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Food Truck Tracker — Tampa / USF</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .open { color: green; font-weight: bold; }
+    .closed { color: #a00; font-weight: bold; }
+    li { margin-bottom: 0.75rem; }
+    input, button { padding: 0.4rem; margin: 0.2rem 0; }
+  </style>
+</head>
+<body>
+  <h1>🚚 Food Truck Tracker — Tampa / USF</h1>
+  <p>Find food trucks near USF, see what's open, and add a truck.</p>
+  <ul>
+    {% for t in trucks %}
+    <li>
+      <strong>{{ t.name }}</strong> — {{ t.cuisine }} ·
+      {{ t.location }} ·
+      <span class="{{ t.status }}">{{ t.status }}</span><br>
+      Menu: {{ t.menu_item }} · {{ t.hours }}
+    </li>
+    {% endfor %}
+  </ul>
+  <h2>Add a truck</h2>
+  <form method="post" action="/api/trucks">
+    <input name="name" placeholder="Truck name" required>
+    <input name="cuisine" placeholder="Cuisine" required>
+    <input name="location" placeholder="Location" required>
+    <input name="menu_item" placeholder="Signature dish">
+    <input name="hours" placeholder="Hours">
+    <button type="submit">Add truck</button>
+  </form>
+  <p><a href="/api/trucks">API: /api/trucks</a> · <a href="/health">Health: /health</a></p>
+</body>
+</html>
