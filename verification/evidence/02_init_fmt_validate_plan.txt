@@ -14,10 +14,13 @@ should now work.
 If you ever set or change modules or backend configuration for Terraform,
 rerun this command to reinitialize your working directory. If you forget, other
 commands will detect it and remind you to do so if necessary.
+
 $ terraform fmt
-(no files changed, exit 0)
+(no files reformatted, exit 0)
+
 $ terraform validate
 Success! The configuration is valid.
+
 
 $ terraform plan
 
@@ -170,7 +173,7 @@ Terraform will perform the following actions:
       + name        = "food-truck-tracker:latest"
       + repo_digest = (known after apply)
       + triggers    = {
-          + "app_source_sha1" = "cdb324558ee8e1eb2e6d4f68343123423f6dfb23"
+          + "app_source_sha1" = "ea5e2f118f30032a88a9d316e19ba41aca5a5f5e"
         }
 
       + build {

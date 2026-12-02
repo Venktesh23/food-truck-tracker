@@ -1,10 +1,10 @@
 $ terraform plan   # second plan
-docker_network.foodtruck_net: Refreshing state... [id=fbd967fbfd5f35a2de87c0d3bfa398edaacc03a7e1223bd15d5f3a65e6d19cb4]
 docker_volume.pgdata: Refreshing state... [id=foodtruck-pgdata]
 docker_image.postgres: Refreshing state... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
-docker_image.app: Refreshing state... [id=sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaadfood-truck-tracker:latest]
-docker_container.db: Refreshing state... [id=f9c7a8d01d7f6376053fa1b48da8856aef174c41f9601f82bffbfe767b949846]
-docker_container.app: Refreshing state... [id=0ff02efc975162756a544aa71afacfa18a84fd353773efad5733bbe31a5fa125]
+docker_network.foodtruck_net: Refreshing state... [id=8c3620ab0474a8162ae7e0185ef77ce96c414ea4db965ca5281f759a25de6623]
+docker_image.app: Refreshing state... [id=sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593food-truck-tracker:latest]
+docker_container.db: Refreshing state... [id=cfd71512ee3c8554020f44748052d6a90417d6cd8e49a6f616bb55d57d8faa74]
+docker_container.app: Refreshing state... [id=a678bb48c40d79578aaac3f9f35aa6071f62f9bcce80762c3ea68e40216f4618]
 
 No changes. Your infrastructure matches the configuration.
 

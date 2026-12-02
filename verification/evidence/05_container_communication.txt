@@ -1,10 +1,10 @@
 $ docker exec foodtruck-app python -c "import socket; print(socket.gethostbyname('foodtruck-db'))"
-172.18.0.2
+172.19.0.2
 
-$ docker exec foodtruck-app python -c "<psycopg2 query to foodtruck-db via DATABASE_URL>"
+$ docker exec foodtruck-app python -c "import psycopg2, os; c = psycopg2.connect(os.environ['DATABASE_URL']); cur = c.cursor(); cur.execute('SELECT name, status FROM food_trucks ORDER BY id'); print(cur.fetchall())"
 [('Taco Bus', 'open'), ('The Rolling Pin', 'open'), ('Saigon Scooter', 'closed'), ('Sweet Streets', 'open')]
 
-$ docker exec foodtruck-app printenv DATABASE_URL | sed "s/:[^:@]*@/:****@/"
+$ docker exec foodtruck-app printenv DATABASE_URL   # password masked
 postgres://foodtruck:****@foodtruck-db:5432/foodtrucks
 
 $ curl http://localhost:5000/health

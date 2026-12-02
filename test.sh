@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Food Truck Tracker — working test (Option 6 requirement).
 # Tests the running app at $BASE_URL (default http://localhost:5000):
-#   health, list, open-only filter, add a truck, toggle open/closed,
-#   and delete the test truck again.
+#   health, list, open-only filter, invalid-input rejection, add a truck,
+#   toggle open/closed, and delete the test truck again.
 # Exits 0 on success, non-zero on the first failure.
 set -u
 BASE_URL="${BASE_URL:-http://localhost:5000}"
@@ -27,6 +27,9 @@ check "list trucks contains Taco Bus" \
 # truck it returns must be open.
 check "open-only filter returns only open trucks" \
   bash -c "curl -sf '$BASE_URL/api/trucks?status=open' | python3 -c 'import json,sys; t=json.load(sys.stdin); sys.exit(0 if t and all(x[\"status\"]==\"open\" for x in t) else 1)'"
+
+check "invalid status filter is rejected with 400" \
+  bash -c "[ \"\$(curl -s -o /dev/null -w '%{http_code}' '$BASE_URL/api/trucks?status=banana')\" = 400 ]"
 
 check "home page renders" \
   bash -c "curl -sf '$BASE_URL/' | grep -q 'Food Truck Tracker'"

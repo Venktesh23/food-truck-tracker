@@ -1,10 +1,10 @@
 $ terraform destroy -auto-approve
 docker_volume.pgdata: Refreshing state... [id=foodtruck-pgdata]
-docker_network.foodtruck_net: Refreshing state... [id=fbd967fbfd5f35a2de87c0d3bfa398edaacc03a7e1223bd15d5f3a65e6d19cb4]
+docker_network.foodtruck_net: Refreshing state... [id=8c3620ab0474a8162ae7e0185ef77ce96c414ea4db965ca5281f759a25de6623]
 docker_image.postgres: Refreshing state... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
-docker_image.app: Refreshing state... [id=sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaadfood-truck-tracker:latest]
-docker_container.db: Refreshing state... [id=f9c7a8d01d7f6376053fa1b48da8856aef174c41f9601f82bffbfe767b949846]
-docker_container.app: Refreshing state... [id=0ff02efc975162756a544aa71afacfa18a84fd353773efad5733bbe31a5fa125]
+docker_image.app: Refreshing state... [id=sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593food-truck-tracker:latest]
+docker_container.db: Refreshing state... [id=cfd71512ee3c8554020f44748052d6a90417d6cd8e49a6f616bb55d57d8faa74]
+docker_container.app: Refreshing state... [id=a678bb48c40d79578aaac3f9f35aa6071f62f9bcce80762c3ea68e40216f4618]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -27,12 +27,12 @@ Terraform will perform the following actions:
       - entrypoint                                  = [] -> null
       - env                                         = (sensitive value) -> null
       - group_add                                   = [] -> null
-      - hostname                                    = "0ff02efc9751" -> null
-      - id                                          = "0ff02efc975162756a544aa71afacfa18a84fd353773efad5733bbe31a5fa125" -> null
-      - image                                       = "sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaad" -> null
+      - hostname                                    = "a678bb48c40d" -> null
+      - id                                          = "a678bb48c40d79578aaac3f9f35aa6071f62f9bcce80762c3ea68e40216f4618" -> null
+      - image                                       = "sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593" -> null
       - init                                        = false -> null
       - ipc_mode                                    = "private" -> null
-      - log_driver                                  = "json-file" -> null
+      - log_driver                                  = "local" -> null
       - log_opts                                    = {} -> null
       - logs                                        = false -> null
       - max_retry_count                             = 0 -> null
@@ -43,11 +43,11 @@ Terraform will perform the following actions:
       - name                                        = "foodtruck-app" -> null
       - network_data                                = [
           - {
-              - gateway                   = "172.18.0.1"
+              - gateway                   = "172.19.0.1"
               - global_ipv6_prefix_length = 0
-              - ip_address                = "172.18.0.3"
+              - ip_address                = "172.19.0.3"
               - ip_prefix_length          = 16
-              - mac_address               = "86:72:49:59:1c:f9"
+              - mac_address               = "de:f1:fb:86:64:0a"
               - network_name              = "foodtruck-net"
                 # (2 unchanged attributes hidden)
             },
@@ -116,12 +116,12 @@ Terraform will perform the following actions:
         ] -> null
       - env                                         = (sensitive value) -> null
       - group_add                                   = [] -> null
-      - hostname                                    = "f9c7a8d01d7f" -> null
-      - id                                          = "f9c7a8d01d7f6376053fa1b48da8856aef174c41f9601f82bffbfe767b949846" -> null
+      - hostname                                    = "cfd71512ee3c" -> null
+      - id                                          = "cfd71512ee3c8554020f44748052d6a90417d6cd8e49a6f616bb55d57d8faa74" -> null
       - image                                       = "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d" -> null
       - init                                        = false -> null
       - ipc_mode                                    = "private" -> null
-      - log_driver                                  = "json-file" -> null
+      - log_driver                                  = "local" -> null
       - log_opts                                    = {} -> null
       - logs                                        = false -> null
       - max_retry_count                             = 0 -> null
@@ -132,11 +132,11 @@ Terraform will perform the following actions:
       - name                                        = "foodtruck-db" -> null
       - network_data                                = [
           - {
-              - gateway                   = "172.18.0.1"
+              - gateway                   = "172.19.0.1"
               - global_ipv6_prefix_length = 0
-              - ip_address                = "172.18.0.2"
+              - ip_address                = "172.19.0.2"
               - ip_prefix_length          = 16
-              - mac_address               = "d2:b2:e1:27:22:cf"
+              - mac_address               = "ae:44:f5:b2:87:41"
               - network_name              = "foodtruck-net"
                 # (2 unchanged attributes hidden)
             },
@@ -199,12 +199,12 @@ Terraform will perform the following actions:
 
   # docker_image.app will be destroyed
   - resource "docker_image" "app" {
-      - id          = "sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaadfood-truck-tracker:latest" -> null
-      - image_id    = "sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaad" -> null
+      - id          = "sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593food-truck-tracker:latest" -> null
+      - image_id    = "sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593" -> null
       - name        = "food-truck-tracker:latest" -> null
-      - repo_digest = "food-truck-tracker@sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaad" -> null
+      - repo_digest = "food-truck-tracker@sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593" -> null
       - triggers    = {
-          - "app_source_sha1" = "cdb324558ee8e1eb2e6d4f68343123423f6dfb23"
+          - "app_source_sha1" = "ea5e2f118f30032a88a9d316e19ba41aca5a5f5e"
         } -> null
 
       - build {
@@ -250,20 +250,23 @@ Terraform will perform the following actions:
   - resource "docker_network" "foodtruck_net" {
       - attachable   = false -> null
       - driver       = "bridge" -> null
-      - id           = "fbd967fbfd5f35a2de87c0d3bfa398edaacc03a7e1223bd15d5f3a65e6d19cb4" -> null
+      - id           = "8c3620ab0474a8162ae7e0185ef77ce96c414ea4db965ca5281f759a25de6623" -> null
       - ingress      = false -> null
       - internal     = false -> null
       - ipam_driver  = "default" -> null
       - ipam_options = {} -> null
       - ipv6         = false -> null
       - name         = "foodtruck-net" -> null
-      - options      = {} -> null
+      - options      = {
+          - "com.docker.network.enable_ipv4" = "true"
+          - "com.docker.network.enable_ipv6" = "false"
+        } -> null
       - scope        = "local" -> null
 
       - ipam_config {
           - aux_address = {} -> null
-          - gateway     = "172.18.0.1" -> null
-          - subnet      = "172.18.0.0/16" -> null
+          - gateway     = "172.19.0.1" -> null
+          - subnet      = "172.19.0.0/16" -> null
             # (1 unchanged attribute hidden)
         }
     }
@@ -289,14 +292,14 @@ Changes to Outputs:
   - health_url   = "http://localhost:5000/health" -> null
   - network_name = "foodtruck-net" -> null
   - volume_name  = "foodtruck-pgdata" -> null
-docker_container.app: Destroying... [id=0ff02efc975162756a544aa71afacfa18a84fd353773efad5733bbe31a5fa125]
+docker_container.app: Destroying... [id=a678bb48c40d79578aaac3f9f35aa6071f62f9bcce80762c3ea68e40216f4618]
 docker_container.app: Destruction complete after 0s
-docker_image.app: Destroying... [id=sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaadfood-truck-tracker:latest]
-docker_container.db: Destroying... [id=f9c7a8d01d7f6376053fa1b48da8856aef174c41f9601f82bffbfe767b949846]
+docker_image.app: Destroying... [id=sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593food-truck-tracker:latest]
+docker_container.db: Destroying... [id=cfd71512ee3c8554020f44748052d6a90417d6cd8e49a6f616bb55d57d8faa74]
 docker_image.app: Destruction complete after 0s
 docker_container.db: Destruction complete after 0s
 docker_volume.pgdata: Destroying... [id=foodtruck-pgdata]
-docker_network.foodtruck_net: Destroying... [id=fbd967fbfd5f35a2de87c0d3bfa398edaacc03a7e1223bd15d5f3a65e6d19cb4]
+docker_network.foodtruck_net: Destroying... [id=8c3620ab0474a8162ae7e0185ef77ce96c414ea4db965ca5281f759a25de6623]
 docker_image.postgres: Destroying... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
 docker_image.postgres: Destruction complete after 0s
 docker_volume.pgdata: Destruction complete after 2s
@@ -304,9 +307,11 @@ docker_network.foodtruck_net: Destruction complete after 2s
 
 Destroy complete! Resources: 6 destroyed.
 
-$ docker ps -a
+$ docker ps -a --filter name=foodtruck
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
 $ docker network ls --filter name=foodtruck
 NETWORK ID   NAME      DRIVER    SCOPE
+
 $ docker volume ls --filter name=foodtruck
 DRIVER    VOLUME NAME

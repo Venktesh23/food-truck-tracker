@@ -1,14 +1,14 @@
-$ docker ps
+$ docker ps --filter network=foodtruck-net
 CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS                    PORTS                    NAMES
-0ff02efc9751   0cd392cf6614   "python app.py"          9 seconds ago    Up 8 seconds (healthy)    0.0.0.0:5000->5000/tcp   foodtruck-app
-b98dccb8a1a0   f2f98726820d   "docker-entrypoint.s…"   15 seconds ago   Up 14 seconds (healthy)   5432/tcp                 foodtruck-db
+a678bb48c40d   f3044738d94f   "python app.py"          8 seconds ago    Up 7 seconds (healthy)    0.0.0.0:5000->5000/tcp   foodtruck-app
+e0ca81f8fb5e   f2f98726820d   "docker-entrypoint.s…"   13 seconds ago   Up 13 seconds (healthy)   5432/tcp                 foodtruck-db
 
 $ docker network inspect foodtruck-net
 [
     {
         "Name": "foodtruck-net",
-        "Id": "fbd967fbfd5f35a2de87c0d3bfa398edaacc03a7e1223bd15d5f3a65e6d19cb4",
-        "Created": "2026-11-30T13:20:35.503099003-05:00",
+        "Id": "8c3620ab0474a8162ae7e0185ef77ce96c414ea4db965ca5281f759a25de6623",
+        "Created": "2026-12-02T16:09:40.074813003Z",
         "Scope": "local",
         "Driver": "bridge",
         "EnableIPv4": true,
@@ -18,8 +18,8 @@ $ docker network inspect foodtruck-net
             "Options": null,
             "Config": [
                 {
-                    "Subnet": "172.18.0.0/16",
-                    "Gateway": "172.18.0.1"
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
                 }
             ]
         },
@@ -30,28 +30,31 @@ $ docker network inspect foodtruck-net
             "Network": ""
         },
         "ConfigOnly": false,
-        "Options": {},
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
         "Labels": {},
         "Containers": {
-            "0ff02efc975162756a544aa71afacfa18a84fd353773efad5733bbe31a5fa125": {
+            "a678bb48c40d79578aaac3f9f35aa6071f62f9bcce80762c3ea68e40216f4618": {
                 "Name": "foodtruck-app",
-                "EndpointID": "86e69d3c5f3f7259169d379e5906889bb4002ad3dd6e2c2217a26a2eb08e33b3",
-                "MacAddress": "86:72:49:59:1c:f9",
-                "IPv4Address": "172.18.0.3/16",
+                "EndpointID": "ceffce8a348196b68f416e5b6ac17aabb92d57f808f64068f89888a696934928",
+                "MacAddress": "de:f1:fb:86:64:0a",
+                "IPv4Address": "172.19.0.3/16",
                 "IPv6Address": ""
             },
-            "b98dccb8a1a04a3480354e93ac2a34ab6f48c611b47cd633405d1b618ebb70f1": {
+            "e0ca81f8fb5e1bc861a00ac6cffd3f72282b907febc2a69b8175e875a3277e2c": {
                 "Name": "foodtruck-db",
-                "EndpointID": "fa96ebd66cab76b147d37fb7feb606488522903711a34fc17ffef7f534e05caa",
-                "MacAddress": "8e:0d:d7:ea:98:0f",
-                "IPv4Address": "172.18.0.2/16",
+                "EndpointID": "d1b20881873b481ebee313bfea39f4542249aa1b6f248309459e49e59783cdff",
+                "MacAddress": "82:df:a9:c6:b9:7a",
+                "IPv4Address": "172.19.0.2/16",
                 "IPv6Address": ""
             }
         },
         "Status": {
             "IPAM": {
                 "Subnets": {
-                    "172.18.0.0/16": {
+                    "172.19.0.0/16": {
                         "IPsInUse": 5,
                         "DynamicIPsAvailable": 65531
                     }
@@ -64,7 +67,7 @@ $ docker network inspect foodtruck-net
 $ docker volume inspect foodtruck-pgdata
 [
     {
-        "CreatedAt": "2026-11-30T13:20:35-05:00",
+        "CreatedAt": "2026-12-02T16:09:40Z",
         "Driver": "local",
         "Labels": null,
         "Mountpoint": "/var/lib/docker/volumes/foodtruck-pgdata/_data",

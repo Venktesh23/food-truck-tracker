@@ -119,6 +119,8 @@ def index():
 def list_trucks():
     status = request.args.get("status")
     cuisine = request.args.get("cuisine")
+    if status and status not in VALID_STATUSES:
+        return jsonify({"error": "status must be 'open' or 'closed'"}), 400
     query = "SELECT * FROM food_trucks"
     clauses, params = [], []
     if status:
@@ -173,8 +175,8 @@ def add_truck():
                     cuisine,
                     location,
                     status,
-                    data.get("menu_item", ""),
-                    data.get("hours", ""),
+                    data.get("menu_item") or "",
+                    data.get("hours") or "",
                 ),
             )
             row = cur.fetchone()

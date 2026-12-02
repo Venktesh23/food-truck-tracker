@@ -1,7 +1,7 @@
 # Food Truck Tracker — Terraform & Docker IaC Applied Practice
 
 **Course:** CIS4930.013F26, Fall 26 — USF Learn assignment 21138229
-**Due:** Sun Dec 6, 2026 at 11:59pm (ungraded practice assignment)
+**Due:** Sun Dec 6, 2026 at 11:59pm
 **Selected option:** Option 6 — Design Your Own Use Case of Interest
 
 A small web application that tracks food trucks around Tampa / USF:
@@ -17,7 +17,7 @@ now — otherwise customers drive to a truck that has moved or closed.
 This app is that list, backed by a real database so the data
 survives a container restart. The extra capability beyond the
 lecture examples is the live open/closed status: trucks can be
-toggled open/closed and filtered by status, cuisine and location,
+toggled open/closed and filtered by status and cuisine,
 with a working automated test (`test.sh`) proving it.
 
 ## What it is
@@ -30,7 +30,7 @@ with a working automated test (`test.sh`) proving it.
 | Network | 1 user-defined bridge network, `foodtruck-net` |
 | Storage | 1 named Docker volume, `foodtruck-pgdata`, for Postgres data |
 | IaC | Terraform, `kreuzwerker/docker` provider (`terraform/`) |
-| Test | `test.sh` — health, list, filter, add, toggle, delete |
+| Test | `test.sh` — health, list, filter, input validation, add, toggle, delete |
 
 Seed trucks: Taco Bus (Mexican, USF Marshall Student Center),
 The Rolling Pin (American, Fowler Ave), Saigon Scooter (Vietnamese,
@@ -86,7 +86,7 @@ curl http://localhost:5000/health         # {"db":"ok","status":"ok"} = app reac
 
 # 5. Feature test
 curl http://localhost:5000/api/trucks
-cd .. && ./test.sh && echo "exit code: $?"   # 9 checks, exit 0
+cd .. && ./test.sh; echo "exit code: $?"   # 10 checks, exit code 0
 cd terraform
 
 # 6. Persistence: data in the named volume survives a DB container rebuild

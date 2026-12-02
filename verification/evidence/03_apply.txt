@@ -149,7 +149,7 @@ Terraform will perform the following actions:
       + name        = "food-truck-tracker:latest"
       + repo_digest = (known after apply)
       + triggers    = {
-          + "app_source_sha1" = "cdb324558ee8e1eb2e6d4f68343123423f6dfb23"
+          + "app_source_sha1" = "ea5e2f118f30032a88a9d316e19ba41aca5a5f5e"
         }
 
       + build {
@@ -210,18 +210,25 @@ Changes to Outputs:
   + health_url   = "http://localhost:5000/health"
   + network_name = "foodtruck-net"
   + volume_name  = "foodtruck-pgdata"
-docker_volume.pgdata: Creating...
 docker_network.foodtruck_net: Creating...
+docker_volume.pgdata: Creating...
 docker_image.postgres: Creating...
 docker_image.app: Creating...
-docker_volume.pgdata: Creation complete after 1s [id=foodtruck-pgdata]
-docker_network.foodtruck_net: Creation complete after 3s [id=fbd967fbfd5f35a2de87c0d3bfa398edaacc03a7e1223bd15d5f3a65e6d19cb4]
-docker_image.postgres: Creation complete after 5s [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
+docker_volume.pgdata: Creation complete after 0s [id=foodtruck-pgdata]
+docker_network.foodtruck_net: Creation complete after 2s [id=8c3620ab0474a8162ae7e0185ef77ce96c414ea4db965ca5281f759a25de6623]
+docker_image.postgres: Still creating... [00m10s elapsed]
+docker_image.app: Still creating... [00m10s elapsed]
+docker_image.postgres: Creation complete after 10s [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
 docker_container.db: Creating...
-docker_image.app: Creation complete after 6s [id=sha256:0cd392cf66143027d10292f376e86f17a00fa2f871c8245bc38da3bae124eaadfood-truck-tracker:latest]
-docker_container.db: Creation complete after 6s [id=b98dccb8a1a04a3480354e93ac2a34ab6f48c611b47cd633405d1b618ebb70f1]
+docker_image.app: Creation complete after 14s [id=sha256:f3044738d94faf7752a5ab534a4bc1269a97a6a0e8ffd0a06856238af228b593food-truck-tracker:latest]
+docker_container.db: Still creating... [00m10s elapsed]
+docker_container.db: Still creating... [00m20s elapsed]
+docker_container.db: Still creating... [00m30s elapsed]
+docker_container.db: Still creating... [00m40s elapsed]
+docker_container.db: Still creating... [00m50s elapsed]
+docker_container.db: Creation complete after 53s [id=e0ca81f8fb5e1bc861a00ac6cffd3f72282b907febc2a69b8175e875a3277e2c]
 docker_container.app: Creating...
-docker_container.app: Creation complete after 1s [id=0ff02efc975162756a544aa71afacfa18a84fd353773efad5733bbe31a5fa125]
+docker_container.app: Creation complete after 1s [id=a678bb48c40d79578aaac3f9f35aa6071f62f9bcce80762c3ea68e40216f4618]
 
 Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
 
