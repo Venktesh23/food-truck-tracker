@@ -14,7 +14,6 @@ Endpoints:
   DELETE /api/trucks/<id> remove a truck
 """
 import os
-import time
 from contextlib import closing
 
 import psycopg2
@@ -27,71 +26,12 @@ DATABASE_URL = os.environ.get(
     "DATABASE_URL", "postgres://foodtruck:foodtruck@foodtruck-db:5432/foodtrucks"
 )
 VALID_STATUSES = ("open", "closed")
-# Postgres can take several seconds to accept TCP connections on first boot.
-DB_CONNECT_RETRIES = 30
-DB_CONNECT_DELAY_SECONDS = 2
-
-SEED_TRUCKS = [
-    ("Taco Bus", "Mexican", "USF Marshall Student Center", "open",
-     "Birria Tacos", "Mon-Fri 11am-2pm"),
-    ("The Rolling Pin", "American", "Fowler Ave & 50th St", "open",
-     "Smash Burger", "Mon-Sat 11am-8pm"),
-    ("Saigon Scooter", "Vietnamese", "Tampa Riverwalk", "closed",
-     "Banh Mi", "Tue-Sun 12pm-9pm"),
-    ("Sweet Streets", "Desserts", "Ybor City", "open",
-     "Churro Sundae", "Daily 1pm-10pm"),
-]
 
 
 def get_conn():
     # psycopg2's own context manager only ends the transaction; closing()
     # makes sure the connection itself is released after every request.
     return closing(psycopg2.connect(DATABASE_URL))
-
-
-def wait_for_db():
-    for attempt in range(1, DB_CONNECT_RETRIES + 1):
-        try:
-            psycopg2.connect(DATABASE_URL).close()
-            return
-        except psycopg2.OperationalError as exc:
-            if attempt == DB_CONNECT_RETRIES:
-                raise
-            print(f"Database not ready (attempt {attempt}): {exc}", flush=True)
-            time.sleep(DB_CONNECT_DELAY_SECONDS)
-
-
-def init_db():
-    wait_for_db()
-    with get_conn() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
-                CREATE TABLE IF NOT EXISTS food_trucks (
-                    id SERIAL PRIMARY KEY,
-                    name TEXT NOT NULL,
-                    cuisine TEXT NOT NULL,
-                    location TEXT NOT NULL,
-                    status TEXT NOT NULL DEFAULT 'open'
-                        CHECK (status IN ('open', 'closed')),
-                    menu_item TEXT NOT NULL DEFAULT '',
-                    hours TEXT NOT NULL DEFAULT ''
-                );
-                """
-            )
-            cur.execute("SELECT COUNT(*) FROM food_trucks;")
-            if cur.fetchone()[0] == 0:
-                cur.executemany(
-                    "INSERT INTO food_trucks "
-                    "(name, cuisine, location, status, menu_item, hours) "
-                    "VALUES (%s, %s, %s, %s, %s, %s);",
-                    SEED_TRUCKS,
-                )
-        conn.commit()
-
-
-def truck_dict(row):
-    return dict(row)
 
 
 @app.route("/health")
@@ -111,7 +51,7 @@ def index():
     with get_conn() as conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute("SELECT * FROM food_trucks ORDER BY id;")
-            trucks = [truck_dict(r) for r in cur.fetchall()]
+            trucks = [dict(r) for r in cur.fetchall()]
     return render_template("index.html", trucks=trucks)
 
 
@@ -135,7 +75,7 @@ def list_trucks():
     with get_conn() as conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute(query, params)
-            trucks = [truck_dict(r) for r in cur.fetchall()]
+            trucks = [dict(r) for r in cur.fetchall()]
     return jsonify(trucks)
 
 
@@ -147,7 +87,7 @@ def get_truck(truck_id):
             row = cur.fetchone()
     if row is None:
         return jsonify({"error": "truck not found"}), 404
-    return jsonify(truck_dict(row))
+    return jsonify(dict(row))
 
 
 @app.route("/api/trucks", methods=["POST"])
@@ -184,7 +124,7 @@ def add_truck():
     if is_form:
         # The HTML form on "/" posts here; send the browser back to the list.
         return redirect("/", code=303)
-    return jsonify(truck_dict(row)), 201
+    return jsonify(dict(row)), 201
 
 
 @app.route("/api/trucks/<int:truck_id>/toggle", methods=["POST"])
@@ -201,7 +141,7 @@ def toggle_truck(truck_id):
         conn.commit()
     if row is None:
         return jsonify({"error": "truck not found"}), 404
-    return jsonify(truck_dict(row))
+    return jsonify(dict(row))
 
 
 @app.route("/api/trucks/<int:truck_id>", methods=["DELETE"])
@@ -217,5 +157,4 @@ def delete_truck(truck_id):
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(host="0.0.0.0", port=5000)

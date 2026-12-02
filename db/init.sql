@@ -1,5 +1,5 @@
--- Food Truck Tracker schema. Also run by the app on startup (see app/app.py),
--- so the database is created even if this file is not mounted.
+-- Food Truck Tracker schema and seed data. Bind-mounted into the Postgres
+-- container and run once, when the data volume is first initialised.
 CREATE TABLE IF NOT EXISTS food_trucks (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,

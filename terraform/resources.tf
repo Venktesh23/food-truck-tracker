@@ -65,7 +65,7 @@ resource "docker_container" "db" {
     container_path = "/var/lib/postgresql/data"
   }
 
-  # Seed schema + trucks on first start (also done by the app on startup).
+  # Seed schema + trucks on first start.
   mounts {
     source    = abspath("${path.module}/../db/init.sql")
     target    = "/docker-entrypoint-initdb.d/init.sql"
